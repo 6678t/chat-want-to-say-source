@@ -74,22 +74,30 @@ export default {
           return new Promise((resolve) => {
             const isImg = /<img[^>]+>/.test(paragraph);
             if (isImg) {
-              const imgContent = {
-                type: 'img',
-                loading: true,
-                content: paragraph,
-                ref: `paragraph-img-${i}`
-              }
-              this.contents.push(imgContent);
+              const showImage = () => {
+                const imgContent = {
+                  type: 'img',
+                  loading: true,
+                  content: paragraph,
+                  ref: `paragraph-img-${i}`
+                }
+                this.contents.push(imgContent);
 
-              setTimeout(() => {
-                imgContent.loading = false;
-                this.$nextTick(() => {
-                  imgContent.dom = this.$refs[imgContent.ref][0];
-                  resolve();
-                  this.autoScroll();
-                });
-              }, 1200);
+                setTimeout(() => {
+                  imgContent.loading = false;
+                  this.$nextTick(() => {
+                    imgContent.dom = this.$refs[imgContent.ref][0];
+                    resolve();
+                    this.autoScroll();
+                  });
+                }, 1200);
+              };
+              if (i === this.paragraphs.length - 1) {
+                // 最后一句话打完后停顿一下，再出现信末图片
+                setTimeout(showImage, 1000);
+              } else {
+                showImage();
+              }
             } else {
               const textContent = {
                 type: 'text',
@@ -130,12 +138,12 @@ export default {
     computeDistance () {
       return new Promise((resolve) => {
         const lastContentIndex = this.contents.length - 1;
-        if (lastContentIndex === this.paragraphs.length - 1) {
-          // 最后一行不滚动
+        const content = this.contents[lastContentIndex];
+        if (lastContentIndex === this.paragraphs.length - 1 && content.type !== 'img') {
+          // 最后一行文字不滚动；信末图片要滚动到可见位置
           resolve(0);
           return;
         }
-        const content = this.contents[lastContentIndex];
         if (content.type === 'img') {
           const imgDom = content.dom.children[0];
           this.onImageLoad(imgDom)
