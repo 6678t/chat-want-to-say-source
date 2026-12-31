@@ -1,7 +1,7 @@
 # 这是什么东西？
 
-> 本仓库搬运自 [calebman/girlfriend-gift-collection](https://github.com/calebman/girlfriend-gift-collection/tree/master/chat-want-to-say) 的 `chat-want-to-say` 子项目，已适配并部署到 <https://6678t.github.io/chat-want-to-say/>。
-> 线上页面由 `gh-pages` 分支提供，是本仓库用 `yarn build --mode preview` 构建出的静态文件；内容配置在 `public/options/preview/chat.json`，修改后重新构建并更新 `gh-pages` 分支即可。
+> 本仓库是 `chat-want-to-say` 的源码仓库，搬运自 [calebman/girlfriend-gift-collection](https://github.com/calebman/girlfriend-gift-collection/tree/master/chat-want-to-say) 的 `chat-want-to-say` 子项目，已适配并部署到 <https://6678t.github.io/chat-want-to-say/>。
+> 线上页面由 `6678t/chat-want-to-say` 仓库的 `gh-pages` 分支提供，是本仓库用 `yarn build --mode preview` 构建出的静态文件；内容配置在 `public/options/preview/chat.json`，修改后重新构建并更新那边的 `gh-pages` 分支即可。
 
 > 参考来自 https://github.com/wongjohn/for-my-love 并做了部分改造
 >
