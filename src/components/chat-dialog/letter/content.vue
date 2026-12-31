@@ -19,6 +19,15 @@
           </div>
         </div>
       </div>
+      <div v-if="showGallery && gallery.length"
+           ref="letter-gallery"
+           class="letter-gallery animate__animated animate__fadeIn">
+        <img v-for="(src, i) in gallery"
+             :key="i"
+             :src="src"
+             loading="lazy"
+             decoding="async" />
+      </div>
       <div class="finish-action"
            v-show="finish"
            @click="$emit('close')">
@@ -43,12 +52,17 @@ export default {
   props: {
     title: String,
     paragraphs: Array,
+    gallery: {
+      type: Array,
+      default: () => []
+    },
     speed: Number
   },
   data () {
     return {
       contents: [],
-      finish: false
+      finish: false,
+      showGallery: false
     }
   },
   methods: {
@@ -117,7 +131,28 @@ export default {
           })
         });
       });
-      paragraphChain.then(() => this.finish = true);
+      paragraphChain.then(() => {
+        if (this.gallery.length) {
+          // 信件文字全部打完后，再统一显示图片
+          setTimeout(() => {
+            this.showGallery = true;
+            this.$nextTick(() => {
+              this.scrollToGallery();
+              this.finish = true;
+            });
+          }, 1000);
+        } else {
+          this.finish = true;
+        }
+      });
+    },
+    scrollToGallery () {
+      this.$nextTick(() => {
+        const el = this.$refs['letter-gallery'];
+        if (el && el.scrollIntoView) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     },
     autoScroll () {
       this.$nextTick(() => {
@@ -179,6 +214,25 @@ export default {
   font-size: 1.25rem;
   margin: 15px 0;
   text-align: center;
+}
+.letter-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0 26px;
+}
+.letter-gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  background: #eee;
+}
+@media (min-width: 600px) {
+  .letter-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .letter-content {
   width: 100%;

@@ -9,6 +9,7 @@
     <LetterContent @close="$emit('close')"
                    :title="title"
                    :paragraphs="paragraphs"
+                   :gallery="gallery"
                    :speed="speed"></LetterContent>
   </div>
 
@@ -31,6 +32,7 @@ export default {
       openTip: '',
       title: '',
       paragraphs: [],
+      gallery: [],
       speed: 120,
       // cover opening opened
       status: 'cover'
@@ -45,9 +47,10 @@ export default {
     }, 1000);
   },
   created () {
-    $.getJSON(this.src, ({ openTip, title, paragraphs, speed }) => {
+    $.getJSON(this.src, ({ openTip, title, paragraphs, gallery, speed }) => {
       this.openTip = openTip;
       this.paragraphs = paragraphs;
+      this.gallery = gallery || [];
       this.title = title;
       this.speed = speed;
     });
