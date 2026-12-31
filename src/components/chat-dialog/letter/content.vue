@@ -149,9 +149,20 @@ export default {
     scrollToGallery () {
       this.$nextTick(() => {
         const el = this.$refs['letter-gallery'];
-        if (el && el.scrollIntoView) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        if (!el) return;
+        const curScrollTop = document.body.scrollTop + document.documentElement.scrollTop;
+        const galleryTop = el.getBoundingClientRect().top + curScrollTop;
+        // 让图片墙出现在视口下半部分，保留信件最后几行文字在上方
+        const target = Math.max(0, galleryTop - window.innerHeight * 0.55);
+        const duration = 450;
+        const startTime = Date.now();
+        requestAnimationFrame(function step () {
+          const p = Math.min(1, (Date.now() - startTime) / duration);
+          const cur = curScrollTop + (target - curScrollTop) * p;
+          document.body.scrollTop = cur;
+          document.documentElement.scrollTop = cur;
+          p < 1 && requestAnimationFrame(step);
+        });
       });
     },
     autoScroll () {
