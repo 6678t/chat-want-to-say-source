@@ -1,17 +1,17 @@
 [
-    { "msgs": ["Hi，在干嘛呢？"], "msgInputSpeed": 80 },
+    { "msgs": ["宝宝，你在干嘛呢？"], "msgInputSpeed": 80 },
     {
-        "msgs": ["知道今天是什么日子吗？"],
+        "msgs": ["宝宝，知道今天是什么日子吗？"],
         "msgInputSpeed": 80,
         "triggerNextAction": {
             "type": "userInput",
             "options": {
-                "resolveKeyTexts": ["情人节", "情人", "纪念日"],
+                "resolveKeyTexts": ["跨年日", "情人节", "亲人节", "纪念日"],
                 "rejectKeyTexts": [],
                 "rejectHitTexts": [
-                    "给你提示一下，今天是2022年2月14号喔",
-                    "这都答不出来吗，我要生气了。",
-                    "好吧，看在你应该不是故意的份上告诉你吧，今天是情人节～"
+                    "给你提示一下，今天是2026年12月31号喔",
+                    "这都答不出来吗，你好笨啊。",
+                    "好吧，看在你应该不是故意的份上告诉你吧，今天是和你的2026年最后一天啦～"
                 ]
             }
         }
@@ -32,14 +32,14 @@
         }
     },
     {
-        "msgs": ["我现在当然是在想打游戏", "我现在当然是在想你啦～"],
+        "msgs": ["我现在当然是在想睡觉", "我现在当然是在想你啦～"],
         "msgInputSpeed": 80
     },
     { "msgs": ["什么你才不信？"], "msgInputSpeed": 100 },
-    { "msgs": ["喔还没收到任何礼物？"], "msgInputSpeed": 140 },
-    { "msgs": ["而且人也没到！（逐渐不开心😭）"], "msgInputSpeed": 180 },
+    { "msgs": ["喔还没有抱你呀？"], "msgInputSpeed": 140 },
+    { "msgs": ["而且也没有亲你！（逐渐不开心😭）"], "msgInputSpeed": 180 },
     { "msgs": ["别别别，别生气，我可是有所准备的。"], "msgInputSpeed": 80 },
-    { "msgs": ["礼物已经在路上了喔，人也会到的呢。"], "msgInputSpeed": 80 },
+    { "msgs": ["今天可是2026年的最后一天呢，怎么会不陪着你呢。"], "msgInputSpeed": 80 },
     {
         "msgs": ["而且还有很多想对你说的话，写成了一封信给你。"],
         "msgInputSpeed": 80
